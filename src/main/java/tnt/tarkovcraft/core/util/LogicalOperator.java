@@ -1,5 +1,6 @@
 package tnt.tarkovcraft.core.util;
 
+import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -36,7 +37,7 @@ public enum LogicalOperator implements StringRepresentable {
         }
     };
 
-    public static final EnumCodec<LogicalOperator> CODEC = StringRepresentable.fromEnum(LogicalOperator::values);
+    public static final Codec<LogicalOperator> CODEC = StringRepresentable.fromEnum(LogicalOperator::values);
     public static final IntFunction<LogicalOperator> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
     public static final StreamCodec<ByteBuf, LogicalOperator> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Enum::ordinal);
 

@@ -64,7 +64,7 @@ public record NumberFormatter(String format, List<String> args, double multiplie
         ROUND("round", Math::round),
         CEIL("ceil", Mth::ceil);
 
-        public static final EnumCodec<RoundingMode> CODEC = StringRepresentable.fromEnum(RoundingMode::values);
+        public static final Codec<RoundingMode> CODEC = StringRepresentable.fromEnum(RoundingMode::values);
 
         private final String serializedName;
         private final DoubleUnaryOperator operator;

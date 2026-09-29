@@ -64,6 +64,8 @@ public final class TarkovCraftCore {
         CoreSkillTriggerEvents.REGISTRY.register(modEventBus);
         CoreStatistics.REGISTRY.register(modEventBus);
         CoreEntityPoses.REGISTRY.register(modEventBus);
+        CoreNumberProviders.INT_REGISTRY.register(modEventBus);
+        CoreNumberProviders.FLOAT_REGISTRY.register(modEventBus);
     }
 
     public static void triggerSleepBonus(MinecraftServer server, long sleptDuration) {
@@ -80,7 +82,6 @@ public final class TarkovCraftCore {
 
     private void registerData(RegisterEvent event) {
         event.register(CoreRegistries.Keys.ATTRIBUTE_MODIFIER, CoreRegistries::registerAttributeModifiers);
-        event.register(CoreRegistries.Keys.NUMBER_PROVIDER, CoreRegistries::registerNumberProviders);
         event.register(CoreRegistries.Keys.SKILL_PROGRESSION_STRATEGY, CoreRegistries::registerSkillProgressionStrategies);
         event.register(CoreRegistries.Keys.SKILL_TRIGGER_TYPE, CoreRegistries::registerSkillTriggerTypes);
         event.register(CoreRegistries.Keys.SKILL_TRIGGER_CONDITION_TYPE, CoreRegistries::registerSkillTriggerConditionTypes);
@@ -93,7 +94,6 @@ public final class TarkovCraftCore {
         // Utils
         event.register(CoreRegistries.ATTRIBUTE);
         event.register(CoreRegistries.ATTRIBUTE_MODIFIER);
-        event.register(CoreRegistries.NUMBER_PROVIDER);
         event.register(CoreRegistries.STATISTICS);
         event.register(CoreRegistries.ENTITY_POSE);
         event.register(CoreRegistries.ENTITY_INTERACTION);

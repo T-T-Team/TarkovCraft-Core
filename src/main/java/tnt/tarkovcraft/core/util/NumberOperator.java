@@ -1,5 +1,6 @@
 package tnt.tarkovcraft.core.util;
 
+import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -20,7 +21,7 @@ public enum NumberOperator implements DoubleBinaryOperator, StringRepresentable 
     MIN("min", Math::min),
     MAX("max", Math::max);
 
-    public static final EnumCodec<NumberOperator> CODEC = StringRepresentable.fromEnum(NumberOperator::values);
+    public static final Codec<NumberOperator> CODEC = StringRepresentable.fromEnum(NumberOperator::values);
     public static final IntFunction<NumberOperator> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
     public static final StreamCodec<ByteBuf, NumberOperator> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Enum::ordinal);
 
