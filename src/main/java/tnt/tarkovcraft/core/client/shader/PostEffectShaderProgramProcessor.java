@@ -16,10 +16,7 @@ import org.jspecify.annotations.Nullable;
 import tnt.tarkovcraft.core.api.event.client.ClientCoreEventHooks;
 import tnt.tarkovcraft.core.api.shader.PostEffectShaderProgram;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public final class PostEffectShaderProgramProcessor {
 
@@ -27,6 +24,7 @@ public final class PostEffectShaderProgramProcessor {
 
     private final List<PostEffectShaderProgram> registeredPrograms = new ArrayList<>();
     private final Set<Identifier> dynamicPipelines = new HashSet<>();
+    private final Map<Identifier, PostChain> appliedPostEffects = new HashMap<>();
     private GpuBufferSlice activeDynamicUniformBuffer;
 
     private PostEffectShaderProgramProcessor() {
@@ -56,6 +54,13 @@ public final class PostEffectShaderProgramProcessor {
         for (PostEffectShaderProgram program : this.registeredPrograms) {
             if (program.active()) {
                 this.processSingleShader(program, client, resourcePool, deltaTracker);
+            } else if (!this.appliedPostEffects.isEmpty()) {
+                Identifier programId = program.postChainId();
+                PostChain postChain = this.appliedPostEffects.get(programId);
+                if (postChain != null) {
+                    postChain.closePersistentTargets();
+                    this.appliedPostEffects.remove(programId);
+                }
             }
         }
     }
@@ -86,6 +91,7 @@ public final class PostEffectShaderProgramProcessor {
             this.activeDynamicUniformBuffer = program.getDynamicUniformBuffer();
             GameRenderer gameRenderer = client.gameRenderer;
             postChain.process(gameRenderer.mainRenderTarget(), resourcePool);
+            this.appliedPostEffects.put(postChainId, postChain);
         }
         this.activeDynamicUniformBuffer = null;
     }
