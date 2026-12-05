@@ -1,5 +1,3 @@
-# Release 2.11.2+1.21.1
-- New hint API
-- Sleep bonus API
-- Interaction logic and event extension
-- Fixed interaction concurrency - two players no longer can interact with single entity
+# Release 2.12.0+1.21.1
+- Replaced custom made number provider data with vanilla implementations
+- Fixed possible crash when showing interaction hint when looking at yourself through some remote controlled entity
