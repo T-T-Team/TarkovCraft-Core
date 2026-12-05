@@ -21,6 +21,8 @@ public final class EntityInteractHint extends AbstractOnScreenHint implements Te
         Entity entity = client.crosshairPickEntity;
         if (!(entity instanceof LivingEntity livingEntity))
             return;
+        if (client.player == livingEntity)
+            return; // no self interactions, fixed issues with remote controlled entities
         EntityInteraction.Context context = new EntityInteraction.Context(client.player, livingEntity);
         List<EntityInteraction.Type<?>> available = EntityInteraction.Type.listAvailableInteractions(context);
         if (available.isEmpty())
