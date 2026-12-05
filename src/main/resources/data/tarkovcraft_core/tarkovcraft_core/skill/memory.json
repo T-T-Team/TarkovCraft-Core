@@ -14,10 +14,7 @@
     },
     "memory": {
       "level_loss": true,
-      "start_after": {
-        "type": "tarkovcraft_core:duration",
-        "value": "4h"
-      },
+      "start_after": "4h",
       "experience_loss": 0.1
     }
   },

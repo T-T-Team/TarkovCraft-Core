@@ -25,12 +25,12 @@ public final class DurationIntProvider extends IntProvider {
 
     @Override
     public int getMinValue() {
-        return 0;
+        return this.duration.tickValue();
     }
 
     @Override
     public int getMaxValue() {
-        return Integer.MAX_VALUE;
+        return this.duration.tickValue();
     }
 
     @Override

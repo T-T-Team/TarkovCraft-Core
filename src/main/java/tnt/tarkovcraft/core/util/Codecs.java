@@ -10,7 +10,10 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.phys.Vec3;
+import tnt.tarkovcraft.core.common.data.duration.Duration;
+import tnt.tarkovcraft.core.common.valueprovider.DurationIntProvider;
 import tnt.tarkovcraft.core.util.helper.ARGB;
 
 import java.time.ZonedDateTime;
@@ -44,6 +47,7 @@ public final class Codecs {
     public static final Codec<Integer> RGB_COLOR = Codec.withAlternative(RGB_COLOR_CODEC, HEX_RGB_COLOR_CODEC);
     public static final Codec<Integer> NON_NEGATIVE_INT = Codec.intRange(0, Integer.MAX_VALUE);
     public static final Codec<Float> NON_NEGATIVE_FLOAT = Codec.floatRange(0.0F, Float.MAX_VALUE);
+    public static final Codec<IntProvider> DURATION_INT_PROVIDER = Codec.withAlternative(IntProvider.NON_NEGATIVE_CODEC, Duration.STRING_CODEC, DurationIntProvider::new);
 
     public static final StreamCodec<ByteBuf, Long> LONG_STREAM_CODEC = new StreamCodec<>() {
         @Override

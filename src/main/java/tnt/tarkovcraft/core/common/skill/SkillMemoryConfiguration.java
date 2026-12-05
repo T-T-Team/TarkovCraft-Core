@@ -7,12 +7,13 @@ import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.util.valueproviders.IntProvider;
+import tnt.tarkovcraft.core.util.Codecs;
 
 public record SkillMemoryConfiguration(boolean canLoseLevel, IntProvider startAfter, FloatProvider experienceLoss) {
 
     public static final Codec<SkillMemoryConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.BOOL.optionalFieldOf("level_loss", false).forGetter(SkillMemoryConfiguration::canLoseLevel),
-            IntProvider.NON_NEGATIVE_CODEC.fieldOf("start_after").forGetter(t -> t.startAfter),
+            Codecs.DURATION_INT_PROVIDER.fieldOf("start_after").forGetter(t -> t.startAfter),
             FloatProvider.CODEC.fieldOf("experience_loss").forGetter(t -> t.experienceLoss)
     ).apply(instance, SkillMemoryConfiguration::new));
     public static final SkillMemoryConfiguration NO_LOSS = new SkillMemoryConfiguration(false, ConstantInt.ZERO, ConstantFloat.ZERO);
